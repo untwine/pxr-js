@@ -1,0 +1,48 @@
+[build-system]
+requires = [
+    "scikit-build-core",
+    "pxr-tf-dev==26.11.*",
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pxr-js-dev"
+version = "26.11.2"
+description = "C++ headers and CMake config for developing with pxr-js"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-TOST-1.0"
+maintainers = [{ name = "Untwine" }]
+license-files = ["LICENSE.txt", "NOTICE.txt"]
+keywords = ["pixar", "open-usd", "dev"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+]
+dependencies = [
+    "pxr-tf-dev==26.11.*",
+]
+
+[project.urls]
+Repository = "https://github.com/untwine/pxr-js"
+Issues = "https://github.com/untwine/pxr-js/issues"
+Changelog = "https://github.com/untwine/pxr-js/releases"
+Documentation = "https://openusd.org"
+Upstream = "https://github.com/PixarAnimationStudios/OpenUSD"
+
+[tool.scikit-build]
+cmake.version = ">=3.23,<4.3"
+cmake.args = [
+    "-DBUILD_TESTS=OFF",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DCMAKE_INSTALL_LIBDIR=pxr-js/lib",
+    "-DCMAKE_INSTALL_INCLUDEDIR=pxr-js/include",
+    "-DCMAKE_INSTALL_DATAROOTDIR=pxr-js",
+
+    # Set minimum macOS version to 10.13 to allow use of std::get<T> with std::variant
+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.13"
+]
+sdist.exclude = ["test", ".github"]
